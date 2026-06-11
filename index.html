@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Kandula | Electrical Engineer & Embedded Systems</title>
+  <meta name="description" content="Portfolio of Deepak Kandula — Electrical Engineering graduate specialising in Power Systems, Renewable Energy, VLSI, Embedded Systems, and AI-driven automation." />
+  <meta name="keywords" content="Deepak Kandula, Electrical Engineer, Power Systems, Renewable Energy, MATLAB, VLSI, Embedded Systems, IoT, Khammam, Telangana" />
+  <meta name="author" content="Deepak Kandula" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Deepak Kandula | Electrical Engineer" />
+  <meta property="og:description" content="Aspiring electrical engineer skilled in power systems, automation, renewable energy, VLSI, and IoT." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary:#0A0F1E;--bg-secondary:#111827;--bg-card:#161E32;
+      --border:rgba(74,144,217,.18);--text-primary:#E8EDF8;
+      --text-secondary:#8A99B5;--text-muted:#556080;
+      --accent:#F5A623;--accent-dim:rgba(245,166,35,.12);
+      --blue:#4A90D9;--blue-dim:rgba(74,144,217,.12);
+      --green:#34D399;--purple:#A78BFA;
+      --nav-bg:rgba(10,15,30,.85);
+      --shadow:0 8px 32px rgba(0,0,0,.45);
+      --shadow-card:0 4px 24px rgba(0,0,0,.35);
+      --circuit-color:rgba(74,144,217,.18);
+    }
+    [data-theme="light"]{
+      --bg-primary:#F0F4FF;--bg-secondary:#E4EAFB;--bg-card:#FFFFFF;
+      --border:rgba(74,144,217,.22);--text-primary:#0A0F1E;
+      --text-secondary:#3D4F72;--text-muted:#7A8BAA;
+      --accent:#D4880A;--accent-dim:rgba(212,136,10,.10);
+      --blue:#2563EB;--blue-dim:rgba(37,99,235,.10);
+      --green:#059669;--purple:#7C3AED;
+      --nav-bg:rgba(240,244,255,.88);
+      --shadow:0 8px 32px rgba(74,100,160,.14);
+      --shadow-card:0 4px 24px rgba(74,100,160,.10);
+      --circuit-color:rgba(37,99,235,.12);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.65;transition:background .35s,color .35s;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    ul{list-style:none}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+    .font-display{font-family:'Space Grotesk',sans-serif}
+    h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+    h1{font-size:clamp(2.4rem,6vw,5rem);font-weight:700;letter-spacing:-.02em}
+    h2{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+    h3{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600}
+    p{font-size:1rem;color:var(--text-secondary)}
+
+    .container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+    .section{padding:6rem 0}
+    .section-label{display:inline-flex;align-items:center;gap:.5rem;font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+    .section-label::before{content:'';display:block;width:2rem;height:2px;background:var(--accent)}
+    .section-title{margin-bottom:.5rem}
+    .section-sub{color:var(--text-secondary);max-width:52ch;margin-bottom:3rem}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* NAV */
+    #navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 0;background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background .35s,border-color .35s}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--text-primary)}
+    .nav-logo span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:2rem}
+    .nav-links a{font-size:.88rem;font-weight:500;color:var(--text-secondary);transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--accent)}
+    .nav-actions{display:flex;align-items:center;gap:1rem}
+    .theme-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:50px;padding:.4rem .7rem;cursor:pointer;font-size:1rem;color:var(--text-secondary);transition:background .25s,border-color .25s,color .25s}
+    .theme-btn:hover{color:var(--accent);border-color:var(--accent)}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--text-primary);transition:transform .3s,opacity .3s}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;background:var(--bg-secondary);border-bottom:1px solid var(--border);padding:1.5rem;flex-direction:column;gap:1.2rem;z-index:999}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-size:1rem;color:var(--text-primary);font-weight:500}
+    @media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+
+    /* HERO */
+    #hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:4rem}
+    .circuit-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+    .circuit-bg svg{width:100%;height:100%;opacity:.55}
+    .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .hero-eyebrow{display:flex;align-items:center;gap:.6rem;font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+    .hero-eyebrow::before{content:'';display:block;width:32px;height:2px;background:var(--accent)}
+    .hero-name{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:.4rem}
+    .hero-role{font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--blue);font-weight:600;margin-bottom:1.4rem;font-family:'Space Grotesk',sans-serif}
+    .hero-bio{font-size:1.05rem;color:var(--text-secondary);max-width:46ch;line-height:1.7;margin-bottom:2.2rem}
+    .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-primary{background:var(--accent);color:#0A0F1E;padding:.75rem 1.75rem;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.04em;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.4rem;border:none;cursor:pointer}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,166,35,.35)}
+    .btn-outline{background:transparent;color:var(--text-primary);border:1.5px solid var(--border);padding:.75rem 1.75rem;border-radius:6px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;transition:border-color .2s,color .2s,transform .2s;display:inline-flex;align-items:center;gap:.4rem}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.2rem;text-align:center;transition:transform .25s,border-color .25s}
+    .stat-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .stat-card:nth-child(2),.stat-card:nth-child(4){margin-top:1.5rem}
+    .stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1}
+    .stat-label{font-size:.8rem;color:var(--text-muted);margin-top:.35rem;line-height:1.3}
+    @media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:2.5rem}.hero-stats{max-width:380px}}
+    @media(max-width:480px){.stat-card:nth-child(2),.stat-card:nth-child(4){margin-top:0}}
+
+    /* ABOUT */
+    #about{background:var(--bg-secondary)}
+    .about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:4rem;align-items:start}
+    .about-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:sticky;top:5.5rem}
+    .avatar-placeholder{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--blue) 0%,var(--accent) 100%);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:#fff;margin-bottom:1.2rem}
+    .about-name{font-size:1.15rem;font-weight:700;margin-bottom:.2rem}
+    .about-role{font-size:.88rem;color:var(--accent);font-weight:600;margin-bottom:1.2rem}
+    .about-meta li{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;color:var(--text-secondary);margin-bottom:.6rem}
+    .about-meta li span:first-child{color:var(--blue);font-size:1rem;flex-shrink:0}
+    .about-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+    .badge{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(74,144,217,.25);border-radius:50px;padding:.2rem .7rem;font-size:.72rem;font-weight:600}
+    .about-content p{margin-bottom:1.1rem;font-size:1rem;line-height:1.75}
+    @media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:2rem}.about-card{position:static}}
+
+    /* SKILLS */
+    .skills-group{margin-bottom:3rem}
+    .skills-group-title{font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+    .skills-grid{display:flex;flex-wrap:wrap;gap:.75rem}
+    .skill-pill{display:flex;align-items:center;gap:.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:.55rem 1rem;font-size:.88rem;font-weight:500;color:var(--text-secondary);transition:border-color .2s,color .2s,transform .2s,background .2s;cursor:default}
+    .skill-pill:hover{border-color:var(--accent);color:var(--text-primary);background:var(--accent-dim);transform:translateY(-2px)}
+    .skill-pill .icon{font-size:1.1rem}
+
+    /* PROJECTS */
+    #projects{background:var(--bg-secondary)}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5rem}
+    .project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+    .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--blue));opacity:0;transition:opacity .25s}
+    .project-card:hover{transform:translateY(-5px);border-color:rgba(245,166,35,.3);box-shadow:var(--shadow-card)}
+    .project-card:hover::before{opacity:1}
+    .project-icon{width:44px;height:44px;background:var(--accent-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem}
+    .project-role{display:inline-flex;align-items:center;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+    .project-title{font-size:1.05rem;font-weight:700;margin-bottom:.6rem}
+    .project-desc{font-size:.88rem;color:var(--text-secondary);line-height:1.6;flex:1}
+    .project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.2rem}
+    .project-tag{background:var(--blue-dim);color:var(--blue);border-radius:4px;padding:.18rem .55rem;font-size:.72rem;font-weight:600}
+    .project-date{font-size:.75rem;color:var(--text-muted);margin-top:1rem;font-family:'Space Grotesk',sans-serif}
+
+    /* TIMELINE */
+    .timeline{position:relative;padding-left:2.5rem}
+    .timeline::before{content:'';position:absolute;left:.6rem;top:.5rem;bottom:0;width:2px;background:var(--border)}
+    .tl-item{position:relative;margin-bottom:2.8rem}
+    .tl-dot{position:absolute;left:-2.1rem;top:.2rem;width:18px;height:18px;border-radius:50%;background:var(--bg-primary);border:2px solid var(--accent);z-index:1;transition:background .2s}
+    .tl-dot::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity .2s}
+    .tl-item:hover .tl-dot::after{opacity:1}
+    .tl-date{font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:600;color:var(--blue);letter-spacing:.06em;margin-bottom:.3rem}
+    .tl-role{font-size:1rem;font-weight:700;margin-bottom:.15rem}
+    .tl-org{font-size:.88rem;color:var(--accent);font-weight:600;margin-bottom:.6rem}
+    .tl-desc{font-size:.9rem;color:var(--text-secondary);line-height:1.65}
+    .tl-desc li{position:relative;padding-left:1rem;margin-bottom:.35rem}
+    .tl-desc li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:.8rem}
+    .exp-edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+    @media(max-width:768px){.exp-edu-grid{grid-template-columns:1fr;gap:3rem}}
+
+    /* CERTIFICATIONS */
+    #certifications{background:var(--bg-secondary)}
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+    .cert-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.1rem;display:flex;align-items:flex-start;gap:.8rem;transition:border-color .2s,transform .2s}
+    .cert-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .cert-icon{font-size:1.5rem;flex-shrink:0}
+    .cert-name{font-size:.88rem;font-weight:600;color:var(--text-primary);line-height:1.4}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+    .contact-links{display:flex;flex-direction:column;gap:1rem}
+    .contact-link{display:flex;align-items:center;gap:1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;transition:border-color .2s,transform .2s}
+    .contact-link:hover{border-color:var(--accent);transform:translateX(4px)}
+    .contact-link-icon{width:40px;height:40px;background:var(--accent-dim);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .contact-link-text strong{display:block;font-size:.8rem;font-weight:600;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.1rem}
+    .contact-link-text span{font-size:.92rem;color:var(--text-primary);font-weight:500}
+    .contact-form{display:flex;flex-direction:column;gap:1rem}
+    .form-group{display:flex;flex-direction:column;gap:.4rem}
+    .form-label{font-size:.8rem;font-weight:600;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase}
+    .form-input,.form-textarea{background:var(--bg-card);border:1.5px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-family:'Inter',sans-serif;font-size:.95rem;color:var(--text-primary);outline:none;transition:border-color .2s,box-shadow .2s;resize:none}
+    .form-input:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+    .form-textarea{min-height:130px}
+    .form-note{font-size:.78rem;color:var(--green);margin-top:.25rem}
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:2.5rem}}
+
+    /* FOOTER */
+    footer{background:var(--bg-secondary);border-top:1px solid var(--border);padding:2.5rem 0 2rem;text-align:center}
+    .footer-logo{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+    .footer-logo span{color:var(--accent)}
+    .footer-tagline{font-size:.85rem;color:var(--text-muted);margin-bottom:1.5rem}
+    .footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.8rem}
+    .footer-links a{font-size:.85rem;color:var(--text-secondary);transition:color .2s}
+    .footer-links a:hover{color:var(--accent)}
+    .footer-copy{font-size:.8rem;color:var(--text-muted)}
+
+    /* SCROLL TOP */
+    #scrollTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--accent);color:#0A0F1E;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;box-shadow:0 4px 16px rgba(245,166,35,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:900}
+    #scrollTop.visible{opacity:1;pointer-events:auto}
+    #scrollTop:hover{transform:translateY(-3px)}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">DK<span>.</span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle colour theme">🌙</button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" role="menu">
+    <a href="#about" role="menuitem">About</a>
+    <a href="#skills" role="menuitem">Skills</a>
+    <a href="#projects" role="menuitem">Projects</a>
+    <a href="#experience" role="menuitem">Experience</a>
+    <a href="#certifications" role="menuitem">Certifications</a>
+    <a href="#contact" role="menuitem">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" aria-label="Introduction">
+    <!-- Signature element: animated circuit board -->
+    <div class="circuit-bg" aria-hidden="true">
+      <svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .circ{stroke:var(--circuit-color);stroke-width:1.2;fill:none}
+            .node{fill:var(--circuit-color)}
+            @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+            .g1{animation:pulse 3s ease-in-out infinite}
+            .g2{animation:pulse 4s ease-in-out 1.5s infinite}
+            .g3{animation:pulse 2.5s ease-in-out .8s infinite}
+          </style>
+        </defs>
+        <path class="circ" d="M0 200 H320 V280 H600 V200 H900"/>
+        <path class="circ" d="M0 400 H180 V320 H420 V400 H700 V460 H1000 V400 H1400"/>
+        <path class="circ" d="M200 600 H480 V540 H680 V600 H1100 V660 H1400"/>
+        <path class="circ" d="M900 200 H1100 V120 H1400"/>
+        <path class="circ" d="M0 700 H160 V640 H360"/>
+        <path class="circ" d="M600 0 V120 H780 V200"/>
+        <path class="circ" d="M1050 400 V300 H1250 V180 H1400"/>
+        <path class="circ" d="M320 200 V80 H440 V0"/>
+        <path class="circ" d="M700 460 V620"/>
+        <path class="circ" d="M480 540 V440 H560 V360 H700 V320"/>
+        <circle class="node g1" cx="320" cy="200" r="4"/>
+        <circle class="node g2" cx="600" cy="200" r="4"/>
+        <circle class="node g3" cx="900" cy="200" r="4"/>
+        <circle class="node g2" cx="180" cy="400" r="4"/>
+        <circle class="node g1" cx="700" cy="400" r="4"/>
+        <circle class="node g3" cx="1000" cy="400" r="4"/>
+        <circle class="node g2" cx="480" cy="600" r="4"/>
+        <circle class="node g1" cx="680" cy="600" r="4"/>
+        <circle class="node g3" cx="1100" cy="200" r="4"/>
+        <circle class="node g1" cx="440" cy="80" r="4"/>
+        <circle class="node g2" cx="780" cy="120" r="4"/>
+        <circle class="node g3" cx="1050" cy="300" r="4"/>
+        <!-- IC chip -->
+        <rect class="circ" x="830" y="360" width="60" height="80" rx="4"/>
+        <line class="circ" x1="830" y1="380" x2="810" y2="380"/>
+        <line class="circ" x1="830" y1="400" x2="810" y2="400"/>
+        <line class="circ" x1="830" y1="420" x2="810" y2="420"/>
+        <line class="circ" x1="890" y1="380" x2="910" y2="380"/>
+        <line class="circ" x1="890" y1="400" x2="910" y2="400"/>
+        <line class="circ" x1="890" y1="420" x2="910" y2="420"/>
+        <rect class="circ" x="230" y="510" width="50" height="70" rx="4"/>
+        <line class="circ" x1="230" y1="528" x2="210" y2="528"/>
+        <line class="circ" x1="230" y1="548" x2="210" y2="548"/>
+        <line class="circ" x1="280" y1="528" x2="300" y2="528"/>
+        <line class="circ" x1="280" y1="548" x2="300" y2="548"/>
+      </svg>
+    </div>
+
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-eyebrow">Electrical Engineer</div>
+        <h1 class="hero-name font-display">Deepak<br>Kandula</h1>
+        <p class="hero-role">Power Systems · Renewable Energy · Embedded IoT</p>
+        <p class="hero-bio">
+          B.Tech graduate (Class of 2026) from Vijaya Engineering College, passionate about bridging
+          classical power engineering with intelligent automation — from hybrid wind–solar systems
+          to microcontroller-driven IoT networks.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">View Projects ↓</a>
+          <a href="#contact" class="btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Technical Projects</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Active Internships</div></div>
+        <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Certifications</div></div>
+        <div class="stat-card"><div class="stat-num">2026</div><div class="stat-label">B.Tech Graduate</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section" aria-label="About Deepak">
+    <div class="container">
+      <div class="section-label">About Me</div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <div class="avatar-placeholder">DK</div>
+          <div class="about-name">Deepak Kandula</div>
+          <div class="about-role">Entry Level Electrical Engineer</div>
+          <ul class="about-meta">
+            <li><span>📍</span><span>Khammam, Telangana — 507003</span></li>
+            <li><span>📞</span><span>+91 7013654810</span></li>
+            <li><span>📧</span><span>kanduladeepak0810@gmail.com</span></li>
+            <li><span>🎓</span><span>B.Tech EEE, Vijaya Engineering College (2026)</span></li>
+            <li><span>🔗</span><span>linkedin.com/in/mr-deepak-5b5b9437b</span></li>
+          </ul>
+          <div class="about-badges">
+            <span class="badge">Power Systems</span>
+            <span class="badge">Renewable Energy</span>
+            <span class="badge">VLSI</span>
+            <span class="badge">IoT</span>
+            <span class="badge">Robotics</span>
+          </div>
+        </div>
+        <div class="about-content reveal">
+          <h2 class="section-title">Bridging Electrical Engineering<br>with Intelligent Automation</h2>
+          <p class="section-sub" style="margin-bottom:1.5rem">From transformers to neural networks — I operate at the crossroads of hardware and intelligence.</p>
+          <p>My engineering journey began with a Diploma in EEE from Dr. Paul Raj Engineering College, building a rigorous foundation in circuit theory, power electronics, and digital logic. I then pursued B.Tech at Vijaya Engineering College, deliberately overlapping classical electrical engineering with modern AI and embedded systems.</p>
+          <p>A formative project was the <strong style="color:var(--text-primary)">Load Sharing Transformer Management System with GSM Fault Alerting</strong> — an automated overload-balancing system with real-time SMS fault alerts, directly addressing grid reliability challenges common in semi-urban Telangana.</p>
+          <p>Alongside power systems, I've modelled a <strong style="color:var(--text-primary)">Wind–Solar Hybrid Generation</strong> integration system, built an <strong style="color:var(--text-primary)">OMNI-directional robot</strong> with Android remote access, and completed internships in EV Technology, VLSI & Digital Electronics, and Embedded Systems & IoT — giving me a versatile, cross-domain engineering perspective.</p>
+          <p>I'm actively seeking an entry-level role where I can apply this blend of power engineering expertise and AI-driven design thinking to build cleaner, smarter energy infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section" aria-label="Technical skills">
+    <div class="container">
+      <div class="section-label">Technical Skills</div>
+      <h2 class="section-title">Tools &amp; Technologies</h2>
+      <p class="section-sub">A cross-domain toolkit spanning power systems simulation, hardware design, embedded programming, and AI.</p>
+
+      <div class="skills-group reveal">
+        <div class="skills-group-title">Software &amp; Simulation</div>
+        <div class="skills-grid">
+          <div class="skill-pill"><span class="icon">⚙️</span>MATLAB</div>
+          <div class="skill-pill"><span class="icon">📊</span>Simulink</div>
+          <div class="skill-pill"><span class="icon">✏️</span>AutoCAD Electrical</div>
+          <div class="skill-pill"><span class="icon">🐍</span>Python</div>
+          <div class="skill-pill"><span class="icon">📈</span>Power BI</div>
+        </div>
+      </div>
+
+      <div class="skills-group reveal">
+        <div class="skills-group-title">Hardware &amp; Design</div>
+        <div class="skills-grid">
+          <div class="skill-pill"><span class="icon">🔌</span>Digital Logic Circuit Design</div>
+          <div class="skill-pill"><span class="icon">🧩</span>VLSI Design</div>
+          <div class="skill-pill"><span class="icon">🖥️</span>Computer Architecture</div>
+          <div class="skill-pill"><span class="icon">🔲</span>PCB Design</div>
+          <div class="skill-pill"><span class="icon">☀️</span>Solar Panel Installation</div>
+        </div>
+      </div>
+
+      <div class="skills-group reveal">
+        <div class="skills-group-title">Embedded &amp; IoT</div>
+        <div class="skills-grid">
+          <div class="skill-pill"><span class="icon">🤖</span>Microcontroller Programming</div>
+          <div class="skill-pill"><span class="icon">📡</span>IoT Sensor Systems</div>
+          <div class="skill-pill"><span class="icon">📶</span>GSM / SMS Telemetry</div>
+          <div class="skill-pill"><span class="icon">🔋</span>EV Technology</div>
+        </div>
+      </div>
+
+      <div class="skills-group reveal">
+        <div class="skills-group-title">AI &amp; Data</div>
+        <div class="skills-grid">
+          <div class="skill-pill"><span class="icon">🧠</span>AI Deep Learning</div>
+          <div class="skill-pill"><span class="icon">📉</span>AI Data Analysis</div>
+          <div class="skill-pill"><span class="icon">✍️</span>Prompt Engineering</div>
+          <div class="skill-pill"><span class="icon">🤖</span>Generative AI</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section" aria-label="Projects">
+    <div class="container">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Work I'm Proud Of</h2>
+      <p class="section-sub">From grid-level power management to robotics and IoT monitoring — each project solved a real engineering challenge.</p>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-icon">⚡</div>
+          <div class="project-role">Project Lead</div>
+          <h3 class="project-title">Load Sharing Transformer Management + GSM Fault Alerting</h3>
+          <p class="project-desc">Designed an automatic load-balancing system that redistributes electrical load across transformers during overload, with real-time GSM fault alerts sent to operators — improving grid reliability without manual intervention.</p>
+          <div class="project-tags"><span class="project-tag">Power Systems</span><span class="project-tag">GSM</span><span class="project-tag">Automation</span></div>
+          <div class="project-date">Jan 2026 – Mar 2026</div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">🤖</div>
+          <div class="project-role">Project Captain</div>
+          <h3 class="project-title">OMNI Directional Robot with Android Remote Access</h3>
+          <p class="project-desc">Led a team to design and build a holonomic-wheel robot with real-time Android Bluetooth/WiFi control. Managed documentation, coordinated team tasks, and delivered working prototype on schedule.</p>
+          <div class="project-tags"><span class="project-tag">Robotics</span><span class="project-tag">Android</span><span class="project-tag">Embedded Systems</span></div>
+          <div class="project-date">Jan 2025 – Jun 2025</div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">🌬️</div>
+          <div class="project-role">Project Lead</div>
+          <h3 class="project-title">Wind Solar Hybrid Power Generation</h3>
+          <p class="project-desc">Modelled and simulated a hybrid renewable energy system combining wind turbine and solar PV outputs using MATLAB/Simulink. Gathered cross-functional requirements and delivered on milestones.</p>
+          <div class="project-tags"><span class="project-tag">Renewable Energy</span><span class="project-tag">MATLAB</span><span class="project-tag">Simulink</span></div>
+          <div class="project-date">Jun 2024 – Sep 2024</div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">🧩</div>
+          <div class="project-role">VLSI</div>
+          <h3 class="project-title">ALU Design &amp; Simulation</h3>
+          <p class="project-desc">Designed an Arithmetic Logic Unit in HDL and developed comprehensive testbenches to verify ADD, SUB, AND, OR, XOR operations using VLSI simulation tools.</p>
+          <div class="project-tags"><span class="project-tag">VLSI</span><span class="project-tag">Digital Logic</span><span class="project-tag">HDL</span></div>
+          <div class="project-date">May – Jun 2026</div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">📡</div>
+          <div class="project-role">Embedded Systems &amp; IoT</div>
+          <h3 class="project-title">Sensor-Based Real-Time Monitoring System</h3>
+          <p class="project-desc">Developed a microcontroller-based IoT system with multiple sensors for real-time environmental data acquisition, automated thresholding, and remote telemetry.</p>
+          <div class="project-tags"><span class="project-tag">IoT</span><span class="project-tag">Microcontroller</span><span class="project-tag">Sensors</span></div>
+          <div class="project-date">Jun – Jul 2026</div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">🏭</div>
+          <div class="project-role">Project Intern</div>
+          <h3 class="project-title">APEPDCL Power Distribution Analysis</h3>
+          <p class="project-desc">Interned at Eastern Power Distribution Company of A.P., analysing operational performance metrics, identifying cost-reduction opportunities, and proposing policy improvements for regional grid infrastructure.</p>
+          <div class="project-tags"><span class="project-tag">Power Distribution</span><span class="project-tag">Grid Analysis</span><span class="project-tag">Operations</span></div>
+          <div class="project-date">Oct 2021 – Jan 2022</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE + EDUCATION -->
+  <section id="experience" class="section" aria-label="Experience and education">
+    <div class="container">
+      <div class="section-label">Journey</div>
+      <h2 class="section-title">Experience &amp; Education</h2>
+      <p class="section-sub">A continuous path from foundational electronics to cross-domain engineering — every node purposeful.</p>
+
+      <div class="exp-edu-grid">
+        <div>
+          <h3 style="margin-bottom:2rem;color:var(--accent);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase">Professional Experience</h3>
+          <div class="timeline">
+            <div class="tl-item reveal">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Jun 2026 – Ongoing</div>
+              <div class="tl-role">Student Intern — Embedded Systems &amp; IoT</div>
+              <div class="tl-org">Virtual Internship Program</div>
+              <ul class="tl-desc">
+                <li>Developing IoT applications with microcontroller integration</li>
+                <li>Hands-on sensor interfacing and real-time data pipelines</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <div class="tl-dot"></div>
+              <div class="tl-date">May – Jun 2026</div>
+              <div class="tl-role">Student Intern — VLSI &amp; Digital Electronics</div>
+              <div class="tl-org">Virtual Internship Program</div>
+              <ul class="tl-desc">
+                <li>HDL-based digital design and functional simulation</li>
+                <li>Exposure to semiconductor design fundamentals and EDA tools</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Apr – May 2026</div>
+              <div class="tl-role">Student Intern — EV Technology</div>
+              <div class="tl-org">Virtual Internship Program</div>
+              <ul class="tl-desc">
+                <li>Studied EV powertrain, battery management, and charging protocols</li>
+                <li>Completed certification in Electric Vehicle fundamentals</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <div class="tl-dot"></div>
+              <div class="tl-date">Oct 2021 – Jan 2022</div>
+              <div class="tl-role">Student Intern — Power Distribution</div>
+              <div class="tl-org">APEPDCL, Eastern Power Distribution Co. of A.P.</div>
+              <ul class="tl-desc">
+                <li>Evaluated operational performance against distribution targets</li>
+                <li>Identified cost-reduction opportunities and proposed policy changes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:2rem;color:var(--blue);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase">Education</h3>
+          <div class="timeline">
+            <div class="tl-item reveal">
+              <div class="tl-dot" style="border-color:var(--blue)"></div>
+              <div class="tl-date" style="color:var(--blue)">2023 – 2026</div>
+              <div class="tl-role">B.Tech — Electrical &amp; Electronics Engineering</div>
+              <div class="tl-org" style="color:var(--blue)">Vijaya Engineering College, Khammam</div>
+              <ul class="tl-desc">
+                <li>Focus on Power Systems, Control Systems, Renewable Energy</li>
+                <li>Led multiple cross-disciplinary projects integrating AI with hardware</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <div class="tl-dot" style="border-color:var(--blue)"></div>
+              <div class="tl-date" style="color:var(--blue)">2019 – 2023</div>
+              <div class="tl-role">Diploma — Electrical &amp; Electronics Engineering</div>
+              <div class="tl-org" style="color:var(--blue)">Dr. Paul Raj Engineering College, Medvai</div>
+              <ul class="tl-desc">
+                <li>Built rigorous foundation in circuit theory and power electronics</li>
+                <li>APEPDCL internship — direct industry exposure during Diploma</li>
+              </ul>
+            </div>
+            <div class="tl-item reveal">
+              <div class="tl-dot" style="border-color:var(--blue)"></div>
+              <div class="tl-date" style="color:var(--blue)">2019</div>
+              <div class="tl-role">10th SSC</div>
+              <div class="tl-org" style="color:var(--blue)">Sri Vivekananda Vidyanikethan High School, Khammam</div>
+              <ul class="tl-desc"><li>Strong foundation in Science and Mathematics</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="section" aria-label="Certifications">
+    <div class="container">
+      <div class="section-label">Certifications</div>
+      <h2 class="section-title">Credentials &amp; Training</h2>
+      <p class="section-sub">Verified courses and certifications across power systems, software, and electronics.</p>
+      <div class="cert-grid">
+        <div class="cert-card reveal"><div class="cert-icon">🏭</div><div class="cert-name">APEPDCL Trainee Certificate</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">☀️</div><div class="cert-name">Solar Panel Installation</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">💻</div><div class="cert-name">Computer Architecture Design</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">📊</div><div class="cert-name">MATLAB / Simulink</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">🐍</div><div class="cert-name">Python Full Stack</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">🔲</div><div class="cert-name">PCB Design Course</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">🔋</div><div class="cert-name">EV Technology</div></div>
+        <div class="cert-card reveal"><div class="cert-icon">🧩</div><div class="cert-name">VLSI &amp; Digital Electronics</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-label="Contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-sub">Open to entry-level roles, internships, and collaborative projects in power systems, renewable energy, and embedded IoT.</p>
+      <div class="contact-grid">
+        <div>
+          <h3 style="margin-bottom:.8rem">Reach Out Directly</h3>
+          <p style="margin-bottom:1.8rem">I respond within 24 hours. Reach out about job opportunities, technical collaborations, or just to say hello.</p>
+          <div class="contact-links">
+            <a href="mailto:kanduladeepak0810@gmail.com" class="contact-link">
+              <div class="contact-link-icon">📧</div>
+              <div class="contact-link-text"><strong>Email</strong><span>kanduladeepak0810@gmail.com</span></div>
+            </a>
+            <a href="tel:+917013654810" class="contact-link">
+              <div class="contact-link-icon">📞</div>
+              <div class="contact-link-text"><strong>Phone</strong><span>+91 7013654810</span></div>
+            </a>
+            <a href="https://linkedin.com/in/mr-deepak-5b5b9437b" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <div class="contact-link-icon">💼</div>
+              <div class="contact-link-text"><strong>LinkedIn</strong><span>linkedin.com/in/mr-deepak-5b5b9437b</span></div>
+            </a>
+            <a href="https://maps.google.com/?q=Khammam,Telangana" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <div class="contact-link-icon">📍</div>
+              <div class="contact-link-text"><strong>Location</strong><span>Khammam, Telangana — 507003</span></div>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:1.2rem">Send a Message</h3>
+          <div class="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="name">Your Name</label>
+              <input type="text" id="name" class="form-input" placeholder="Recruiter / Collaborator" autocomplete="name"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Your Email</label>
+              <input type="email" id="email" class="form-input" placeholder="you@company.com" autocomplete="email"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="form-textarea" placeholder="Tell me about the opportunity…"></textarea>
+            </div>
+            <button class="btn-primary" id="sendBtn" onclick="handleFormSubmit(event)">Send Message →</button>
+            <p class="form-note" id="formNote" style="display:none">✓ Opening your mail client… if it doesn't open, email kanduladeepak0810@gmail.com directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-logo">DK<span>.</span></div>
+      <p class="footer-tagline">Electrical Engineer · Power Systems · Renewable Energy · Embedded IoT</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">© 2026 Deepak Kandula · Built with HTML, CSS &amp; Vanilla JS · Deployed on Vercel</p>
+    </div>
+  </footer>
+
+  <button id="scrollTop" aria-label="Scroll to top">↑</button>
+
+  <script>
+    // Theme toggle
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('dk-theme') || 'dark';
+    html.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? '🌙' : '☀️';
+    themeBtn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('dk-theme', next);
+      themeBtn.textContent = next === 'dark' ? '🌙' : '☀️';
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }, {passive:true});
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('reveal'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), idx * 90);
+        io.unobserve(entry.target);
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Scroll to top
+    const topBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => topBtn.classList.toggle('visible', window.scrollY > 400), {passive:true});
+    topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+    // 3D tilt on project cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = `translateY(-5px) rotateY(${x*4}deg) rotateX(${-y*4}deg)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = '');
+    });
+
+    // Animated counters
+    const cntIO = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const raw = el.textContent;
+        const num = parseInt(raw.replace(/\D/g,''), 10);
+        const suf = raw.replace(/\d/g,'');
+        if (!num) return;
+        let c = 0;
+        const t = setInterval(() => {
+          c++;
+          el.textContent = c + suf;
+          if (c >= num) clearInterval(t);
+        }, 1200/num);
+        cntIO.unobserve(el);
+      });
+    }, {threshold:.5});
+    document.querySelectorAll('.stat-num').forEach(el => cntIO.observe(el));
+
+    // Contact form
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
+      const body = `Hi Deepak,\n\nMy name is ${name} (${email}).\n\n${msg}\n\nBest regards,\n${name}`;
+      window.location.href = `mailto:kanduladeepak0810@gmail.com?subject=Portfolio Enquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('formNote').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
